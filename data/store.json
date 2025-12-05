@@ -1,0 +1,38 @@
+{
+  "users": [
+    {
+      "id": "u-demo",
+      "username": "demo",
+      "passwordHash": "$2b$10$eessPZx68N.KhQWUXUdaxuK7U7rC7viiyH5onEqRMPZpJZJ5BAelK",
+      "activities": [],
+      "goals": []
+    },
+    {
+      "id": "24c5d600-ae90-4097-8549-d23f76e6bfcb",
+      "username": "palp",
+      "passwordHash": "$2b$10$hxNDUSXeVc268kZS9yMJV.hI9.XM6LWoUtTSvrZ0uut.SOKi2h22S",
+      "activities": [
+        {
+          "id": "5b5c8bc9-abd1-4783-b8d2-89b31d654eb2",
+          "type": "Rusnsn",
+          "duration": 3,
+          "calories": 45,
+          "notes": "",
+          "date": "2025-11-06"
+        }
+      ],
+      "goals": [
+        {
+          "id": "0e5c1a86-077f-4c9f-ac12-b7e94e50d6e7",
+          "title": "title",
+          "targetMetric": "2",
+          "targetValue": 333,
+          "deadline": "2026-01-15",
+          "completed": false,
+          "createdOn": "2025-11-24T17:06:09.842Z",
+          "completedOn": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseTrack Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav class="dashboard-nav">
+      <div>
+        <p class="eyebrow" style="margin-bottom: 0">PulseTrack</p>
+        <strong>Dashboard</strong>
+      </div>
+      <div class="dashboard__actions">
+        <button id="sync-btn" class="ghost-btn">Sync wearable</button>
+        <button id="logout-btn" class="ghost-btn">Logout</button>
+      </div>
+    </nav>
+
+    <main class="dashboard" id="dashboard">
+      <section class="dashboard__header">
+        <div>
+          <h2>Welcome back, <span id="user-name"></span>.</h2>
+          <p>Keep the momentum going with today's plan.</p>
+        </div>
+      </section>
+
+      <section class="cards">
+        <article class="card">
+          <p>Total sessions</p>
+          <h3 id="sessions-total">0</h3>
+        </article>
+        <article class="card">
+          <p>Minutes logged</p>
+          <h3 id="minutes-total">0</h3>
+        </article>
+        <article class="card">
+          <p>Calories burned</p>
+          <h3 id="calories-total">0</h3>
+        </article>
+      </section>
+
+      <section class="panels">
+        <article class="panel">
+          <header>
+            <div>
+              <h3>Log activity</h3>
+              <p>Capture duration, calories, and notes.</p>
+            </div>
+          </header>
+          <form id="activity-form" class="stacked">
+            <label>
+              Activity type
+              <input type="text" name="type" placeholder="e.g., Run" required />
+            </label>
+            <div class="split">
+              <label>
+                Duration (min)
+                <input type="number" name="duration" min="1" required />
+              </label>
+              <label>
+                Calories
+                <input type="number" name="calories" min="0" />
+              </label>
+            </div>
+            <label>
+              Notes
+              <textarea name="notes" rows="2" placeholder="How did it feel?"></textarea>
+            </label>
+            <label>
+              Date
+              <input
+                type="text"
+                name="date"
+                placeholder="Select date"
+                data-calendar
+                readonly
+              />
+            </label>
+            <button class="primary-btn" type="submit">Save activity</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <header>
+            <div>
+              <h3>Goals</h3>
+              <p>Set, track, and celebrate milestones.</p>
+            </div>
+          </header>
+          <form id="goal-form" class="stacked">
+            <label>
+              Goal title
+              <input type="text" name="title" placeholder="Run 5K under 25 mins" required />
+            </label>
+            <label>
+              Metric
+              <input type="text" name="targetMetric" placeholder="Distance, duration, etc." required />
+            </label>
+            <label>
+              Target value
+              <input type="number" name="targetValue" min="0" />
+            </label>
+            <label>
+              Deadline
+              <input
+                type="text"
+                name="deadline"
+                placeholder="Select date"
+                data-calendar
+                readonly
+              />
+            </label>
+            <button class="primary-btn" type="submit">Add goal</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="panels">
+        <article class="panel">
+          <header>
+            <div>
+              <h3>Recent activities</h3>
+              <p>Delete entries anytime.</p>
+            </div>
+          </header>
+          <ul class="list" id="activity-list"></ul>
+        </article>
+
+        <article class="panel">
+          <header>
+            <div>
+              <h3>Goals dashboard</h3>
+              <p>Complete or remove goals when finished.</p>
+            </div>
+          </header>
+          <ul class="list" id="goal-list"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <header>
+          <div>
+            <h3>Progress trend</h3>
+            <p>Weekly duration chart.</p>
+          </div>
+          <button id="refresh-insights" class="ghost-btn">Refresh</button>
+        </header>
+        <canvas id="trend-chart" height="140"></canvas>
+      </section>
+
+      <section class="panel integrations">
+        <h3>Integrations</h3>
+        <p>Coming soon: connect PulseTrack with Strava, Fitbit, and Apple Health.</p>
+      </section>
+    </main>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
+

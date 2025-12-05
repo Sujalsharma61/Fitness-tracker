@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseTrack | Fitness Activity & Goal Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">PulseTrack</p>
+        <h1>Track every rep, celebrate every win.</h1>
+        <p class="subtitle">
+          Log workouts, set ambitious goals, and visualize your progress with delightful charts.
+        </p>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-mode="login">Login</button>
+          <button class="auth-tab" data-auth-mode="register">Register</button>
+        </div>
+        <form id="auth-form">
+          <label>
+            Username
+            <input type="text" id="auth-username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="auth-password" required minlength="6" />
+          </label>
+          <button type="submit" class="primary-btn">Continue</button>
+          <p class="auth-help">Default demo credentials: demo / pulsetrack</p>
+          <p id="auth-message" class="message"></p>
+        </form>
+      </div>
+    </header>
+
+    <section class="panel integrations" style="margin: 0 clamp(1.25rem, 5vw, 5rem) 4rem">
+      <h3>Ready to train smarter?</h3>
+      <p>Sign in to access your personalized dashboard.</p>
+      <button class="primary-btn" style="width: auto" id="goto-dashboard">Go to dashboard</button>
+    </section>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
+
